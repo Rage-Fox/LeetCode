@@ -1,11 +1,12 @@
 class Solution {
 public:
     int climbStairs(int n) {
-        // Binet's Formula - Calculating Fib(n+1) without it's previous values
-        double sqrt5=sqrt(5);
-        double phi=(1+sqrt5)/2;
-        double psi=(1-sqrt5)/2;
-        n++;
-        return round((pow(phi,n)-pow(psi,n))/sqrt5);
+        int one = 1, two = 1;
+        for (int i = 0; i < n - 1; i++) {
+            int temp = one;
+            one = one + two;
+            two = temp;
+        }
+        return one;
     }
 };
