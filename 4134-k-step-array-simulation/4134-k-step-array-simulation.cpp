@@ -1,0 +1,19 @@
+class Solution {
+public:
+    vector<int> simulateArray(vector<int>& nums, int k) {
+        int n = nums.size();
+        vector<int> updated = nums;
+        for (int step = 0; step < k; step++) {
+            for (int i = 0; i <= n - 1; i++) {
+                if (i > 0 && nums[i] > nums[i - 1]) {
+                    updated[i]++;
+                }
+                if (i < n - 1 && nums[i] <= nums[i + 1]) {
+                    updated[i]--;
+                }
+            }
+            nums = updated;
+        }
+        return nums;
+    }
+};
